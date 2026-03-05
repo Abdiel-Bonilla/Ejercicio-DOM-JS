@@ -162,3 +162,18 @@ const actualizarVista = () => {
     }
 };
 
+//Limpiar busqueda y filtros
+const btnLimpiarBuscar = $('#btnLimpiarBuscar');
+
+btnLimpiarBuscar.addEventListener('click', () => {
+    // limpiar texto
+    inputBuscar.value = "";
+    // regresar filtro a "Todas"
+    filtroActual = "all";
+    // actualizar estilos de los botones
+    filtros.forEach(f => f.classList.remove('is-active'));
+    document.querySelector('[data-filter="all"]').classList.add('is-active');
+    // actualizar lista
+    actualizarVista();
+
+});

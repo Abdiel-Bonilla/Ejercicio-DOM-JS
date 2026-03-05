@@ -75,3 +75,18 @@ listaTareas.addEventListener('click', (e) => {
 const marcarCompletada = (tarea) => {
     tarea.classList.toggle('is-done');
 };
+
+// Marcar tarea como favorita
+listaTareas.addEventListener('click', (e) => {
+    const fav = e.target.closest('[data-action="fav"]');
+    const tarea = fav.closest('.card');
+    if (!fav) return;
+    marcarFavorita(tarea);
+});
+
+const marcarFavorita = (tarea) => {
+    const isFav = tarea.dataset.fav === '1';
+    tarea.dataset.fav = isFav ? '0' : '1';
+    const favButton = tarea.querySelector('[data-action="fav"]');
+    favButton.textContent = isFav ? '☆' : '★';
+};

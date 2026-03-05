@@ -1,0 +1,48 @@
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+const buildCard = ({ id, titulo, tag, fav = 0 }) => {
+    const tarea = document.createElement('li');
+    tarea.className = 'card';
+    tarea.dataset.id = id || `t${Date.now()}`;
+    tarea.dataset.tag = tag;
+    tarea.dataset.fav = fav;
+    tarea.innerHTML = `
+        <div class="card__head">
+            <span class="badge">${tag}</span>
+            <div class="actions">
+                <button class="icon" type="button" data-action="fav" aria-label="Marcar favorito">${fav === 1 ? '★' : '☆'}</button>
+                <button class="icon" type="button" data-action="done" aria-label="Marcar completada">✓</button>
+                <button class="icon danger" type="button" data-action="del" aria-label="Eliminar">🗑</button>
+            </div>
+        </div>
+        <p class="card__title">${titulo}</p>
+    `;
+    return tarea;
+};
+
+// Agregar elementos al DOM de forma dinámica
+const btnAgregar = $('#btnAgregar');
+const listaTareas = $('#listaTareas');
+const emptyState = $('#emptyState');
+
+btnAgregar.addEventListener('click', (e) => {
+    e.preventDefault();
+    const inputTitulo = $('#inputTitulo');
+    const selectTag = $('#selectTag');
+    const titulo = inputTitulo.value.trim();
+    const tag = selectTag.value;
+    if (titulo === '') {
+        alert('Por favor, ingresa un título para la tarea');
+        return;
+    }
+    const nuevaTarea = buildCard({
+        id: `t${Date.now()}`,
+        titulo: titulo,
+        tag: tag,
+        fav: 0
+    });
+    listaTareas.append(nuevaTarea);
+    inputTitulo.value = '';
+
+});

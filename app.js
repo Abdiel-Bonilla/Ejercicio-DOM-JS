@@ -1,6 +1,9 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+const inputBuscar = $('#inputBuscar');
+let filtroActual = "all";
+
 const buildCard = ({ id, titulo, tag, fav = 0 }) => {
     const tarea = document.createElement('li');
     tarea.className = 'card';
@@ -96,10 +99,10 @@ const filtros = $$('.chip');
 
 filtros.forEach(filtro => {
     filtro.addEventListener('click', () => {
-        aplicarFiltro(filtro.dataset.filter);
-        // cambiar filtro activo
+        filtroActual = filtro.dataset.filter;
         filtros.forEach(f => f.classList.remove('is-active'));
         filtro.classList.add('is-active');
+        actualizarVista();
     });
 });
 
@@ -119,3 +122,43 @@ const aplicarFiltro = (tipoFiltro) => {
         }
     });
 };
+
+//Buscar tareas por texto
+inputBuscar.addEventListener('input', () => {
+    actualizarVista();
+});
+
+const actualizarVista = () => {
+    const texto = inputBuscar.value.toLowerCase();
+    const tareas = $$('#listaTareas .card');
+    let visibles = 0;
+    tareas.forEach(tarea => {
+        const titulo = tarea.querySelector('.card__title').textContent.toLowerCase();
+        const tag = tarea.dataset.tag;
+        const fav = tarea.dataset.fav;
+        let coincideFiltro = false;
+        if (filtroActual === "all") {
+            coincideFiltro = true;
+        }
+        else if (filtroActual === "fav") {
+            coincideFiltro = fav === "1";
+        }
+        else {
+            coincideFiltro = tag === filtroActual;
+        }
+        const coincideBusqueda = titulo.includes(texto);
+        if (coincideFiltro && coincideBusqueda) {
+            tarea.style.display = "block";
+            visibles++;
+        } else {
+            tarea.style.display = "none";
+        }
+    });
+    // mensaje si no hay tareas visibles
+    if (visibles === 0) {
+        emptyState.classList.remove('is-hidden');
+    } else {
+        emptyState.classList.add('is-hidden');
+    }
+};
+

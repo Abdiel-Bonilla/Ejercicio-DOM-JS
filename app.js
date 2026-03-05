@@ -44,5 +44,23 @@ btnAgregar.addEventListener('click', (e) => {
     });
     listaTareas.append(nuevaTarea);
     inputTitulo.value = '';
-
 });
+
+// Eliminar tareas
+listaTareas.addEventListener('click', (e) => {
+    emptyState.classList.add('is-hidden');
+    const eliminar = e.target.closest('[data-action="del"]');
+    const tarea = eliminar.closest('.card');
+    if (!eliminar)return;
+    eliminarTarea(tarea);
+});
+
+const eliminarTarea = (tarea) => {
+        tarea.remove();
+    const totalTareas = listaTareas.children.length;
+
+    if (totalTareas === 0) {
+        emptyState.classList.remove('is-hidden');
+    }
+};
+

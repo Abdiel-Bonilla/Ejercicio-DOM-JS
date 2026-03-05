@@ -198,4 +198,7 @@ const actualizarStats = () => {
     statFavs.textContent = favoritas;
 };
 
+//Estado vacio
+//Ya fue inplementado en cada punto anterior
+
 actualizarStats();

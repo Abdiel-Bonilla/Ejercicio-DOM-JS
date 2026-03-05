@@ -1,9 +1,6 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-const inputBuscar = $('#inputBuscar');
-let filtroActual = "all";
-
 const buildCard = ({ id, titulo, tag, fav = 0 }) => {
     const tarea = document.createElement('li');
     tarea.className = 'card';
@@ -47,6 +44,7 @@ btnAgregar.addEventListener('click', (e) => {
     });
     listaTareas.append(nuevaTarea);
     inputTitulo.value = '';
+    actualizarStats();
 });
 
 // Eliminar tareas
@@ -60,6 +58,7 @@ listaTareas.addEventListener('click', (e) => {
 
 const eliminarTarea = (tarea) => {
         tarea.remove();
+        actualizarStats();
     const totalTareas = listaTareas.children.length;
 
     if (totalTareas === 0) {
@@ -92,6 +91,7 @@ const marcarFavorita = (tarea) => {
     tarea.dataset.fav = isFav ? '0' : '1';
     const favButton = tarea.querySelector('[data-action="fav"]');
     favButton.textContent = isFav ? '☆' : '★';
+    actualizarStats();
 };
 
 // Filtrar tareas por etiqueta y favoritos
@@ -103,6 +103,7 @@ filtros.forEach(filtro => {
         filtros.forEach(f => f.classList.remove('is-active'));
         filtro.classList.add('is-active');
         actualizarVista();
+        actualizarStats();
     });
 });
 
@@ -124,8 +125,12 @@ const aplicarFiltro = (tipoFiltro) => {
 };
 
 //Buscar tareas por texto
+const inputBuscar = $('#inputBuscar');
+let filtroActual = "all";
+
 inputBuscar.addEventListener('input', () => {
     actualizarVista();
+    actualizarStats();
 });
 
 const actualizarVista = () => {
@@ -175,5 +180,22 @@ btnLimpiarBuscar.addEventListener('click', () => {
     document.querySelector('[data-filter="all"]').classList.add('is-active');
     // actualizar lista
     actualizarVista();
-
+    actualizarStats();
 });
+
+//Actualizar estadísticas
+const statTotal = $('#statTotal');
+const statVisibles = $('#statVisibles');
+const statFavs = $('#statFavs');
+
+const actualizarStats = () => {
+    const tareas = $$('#listaTareas .card');
+    const total = tareas.length;
+    const visibles = tareas.filter(t => t.style.display !== "none").length;
+    const favoritas = tareas.filter(t => t.dataset.fav === "1").length;
+    statTotal.textContent = total;
+    statVisibles.textContent = visibles;
+    statFavs.textContent = favoritas;
+};
+
+actualizarStats();

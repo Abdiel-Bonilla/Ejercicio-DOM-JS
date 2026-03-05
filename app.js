@@ -64,3 +64,14 @@ const eliminarTarea = (tarea) => {
     }
 };
 
+//Marcar tarea como completada
+listaTareas.addEventListener('click', (e) => {
+    const completada = e.target.closest('[data-action="done"]');
+    const tarea = completada.closest('.card');
+    if (!completada)return;
+    marcarCompletada(tarea);
+});
+
+const marcarCompletada = (tarea) => {
+    tarea.classList.toggle('is-done');
+};

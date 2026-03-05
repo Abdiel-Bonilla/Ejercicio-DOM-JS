@@ -90,3 +90,32 @@ const marcarFavorita = (tarea) => {
     const favButton = tarea.querySelector('[data-action="fav"]');
     favButton.textContent = isFav ? '☆' : '★';
 };
+
+// Filtrar tareas por etiqueta y favoritos
+const filtros = $$('.chip');
+
+filtros.forEach(filtro => {
+    filtro.addEventListener('click', () => {
+        aplicarFiltro(filtro.dataset.filter);
+        // cambiar filtro activo
+        filtros.forEach(f => f.classList.remove('is-active'));
+        filtro.classList.add('is-active');
+    });
+});
+
+const aplicarFiltro = (tipoFiltro) => {
+    const tareas = $$('#listaTareas .card');
+    tareas.forEach(tarea => {
+        const tag = tarea.dataset.tag;
+        const fav = tarea.dataset.fav;
+        if (tipoFiltro === "all") {
+            tarea.style.display = "block";
+        }
+        else if (tipoFiltro === "fav") {
+            tarea.style.display = fav === "1" ? "block" : "none";
+        }
+        else {
+            tarea.style.display = tag === tipoFiltro ? "block" : "none";
+        }
+    });
+};
